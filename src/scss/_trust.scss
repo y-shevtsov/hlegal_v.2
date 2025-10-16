@@ -1,0 +1,109 @@
+@use 'vars' as v;
+
+.trust {
+  padding: 30px 0 0;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    margin: 0 auto;
+
+    @media (min-width: v.$breakpoint-md) {
+      gap: 30px;
+    }
+  }
+
+  &__title {
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 700;
+    color: v.$main-color;
+    text-align: center;
+    letter-spacing: 0.1em;
+    width: 100%;
+  }
+
+  &__logos {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    overflow: hidden;
+    gap: 0;
+    max-height: calc(120px * 6);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: y mandatory;
+
+    .trust__logo {
+      flex: 0 0 120px;
+      width: 100%;
+      scroll-snap-align: start;
+    }
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 3px;
+    }
+
+    @media (min-width: v.$breakpoint-md) {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow-y: visible;
+      max-height: none;
+    }
+
+    @media (min-width: v.$breakpoint-lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (min-width: v.$breakpoint-xl) {
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 12px;
+      padding: 0 0 50px;
+
+    }
+
+    @media (min-width: v.$breakpoint-xxl) {
+      max-width: 1720px;
+      margin: 0 auto;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+    transition: background 0.3s ease;
+    padding: 0;
+
+    img {
+      max-width: 80%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    &:nth-child(1)  { background: #1C4280; }
+    &:nth-child(2)  { background: #143646; }
+    &:nth-child(3)  { background: #F48B30; }
+    &:nth-child(4)  { background: #9E4DC3; }
+    &:nth-child(5)  { background: #FD9339; }
+    &:nth-child(6)  { background: #E2E2E4; }
+    &:nth-child(7)  { background: #BE2A3B; }
+    &:nth-child(8)  { background: #DCF3F9; }
+    &:nth-child(9)  { background: #EAEAEA; }
+    &:nth-child(10) { background: #282240; }
+    &:nth-child(11) { background: #1D4568; }
+    &:nth-child(12) { background: #000000; }
+  }
+}

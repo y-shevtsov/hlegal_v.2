@@ -1,0 +1,135 @@
+@use "vars" as v;
+
+.publications {
+  background: v.$bg-color;
+  padding: 40px 0 30px;
+  border-radius: v.$rounded-md;
+
+  &__breadcrumb {
+    display: inline-flex;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: v.$regular-color;
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      color: v.$accent-color;
+
+      &::after {
+        color: v.$accent-color;
+      }
+    }
+
+    &::after {
+      content: '›';
+      display: inline-block;
+      font-size: 18px;
+      color: v.$regular-color;
+    }
+  }
+
+  &__title {
+    @include v.text-gradient();
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 30px;
+
+    @media screen and (min-width: v.$breakpoint-md) {
+      font-size: 34px;
+      margin-bottom: 40px;
+    }
+
+    @media screen and (min-width: v.$breakpoint-lg) {
+      font-size: 38px;
+      margin-bottom: 50px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+
+    @media screen and (min-width: v.$breakpoint-md) {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto;
+      gap: 30px;
+
+      .publications__item:last-child {
+        grid-column: 1 / 3;
+      }
+    }
+
+    @media screen and (min-width: v.$breakpoint-lg) {
+      grid-template-columns: repeat(3, 1fr);
+
+      .publications__item:last-child {
+        grid-column: auto;
+      }
+    }
+  }
+
+  &__item {
+    background: v.$white-color;
+    border-radius: v.$rounded-sm;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  &__content {
+    padding: 20px;
+  }
+
+  &__item-title {
+    color: v.$regular-color;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 10px;
+    line-height: 1.3;
+
+    &:hover {
+      color: v.$hover-color;
+    }
+  }
+
+  &__date {
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+    color: v.$text-color;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  &__text {
+    color: v.$alt-color;
+    font-size: 14px;
+    line-height: 1.5;
+    border-top: 4px solid v.$separator-color;
+    padding-top: 12px;
+  }
+}
